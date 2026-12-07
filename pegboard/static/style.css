@@ -1,0 +1,204 @@
+:root {
+  --cell: 36px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  margin: 16px;
+  color: #222;
+}
+
+h1 { font-size: 20px; margin: 0 0 12px; }
+h2 { font-size: 14px; margin: 0 0 8px; color: #444; }
+
+#layout {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+aside {
+  width: 300px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+section {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #fafafa;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.row:last-child { margin-bottom: 0; }
+
+label {
+  font-size: 12px;
+  color: #555;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+input {
+  width: 90px;
+  padding: 4px 6px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 13px;
+}
+input[type="text"] { width: 160px; }
+
+button {
+  padding: 5px 12px;
+  border: none;
+  border-radius: 4px;
+  background: #2563eb;
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+}
+button.secondary { background: #6b7280; }
+button:disabled { background: #b6c2d9; cursor: not-allowed; }
+button.danger { background: #dc2626; padding: 2px 8px; font-size: 12px; }
+
+#toolList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 220px;
+  overflow: auto;
+  font-size: 13px;
+}
+#toolList li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 0;
+  border-bottom: 1px dashed #e5e5e5;
+}
+#toolList li .swatch {
+  width: 12px; height: 12px;
+  border-radius: 3px;
+  flex: none;
+}
+#toolList li .meta { flex: 1; color: #444; }
+#toolList li button { padding: 2px 8px; font-size: 12px; }
+#toolList li.active { background: #e0eaff; }
+
+#msg {
+  min-height: 20px;
+  font-size: 13px;
+  margin-top: 8px;
+  white-space: pre-wrap;
+}
+#msg.ok { color: #15803d; }
+#msg.err { color: #b91c1c; }
+
+.hint {
+  font-size: 12px;
+  color: #666;
+  max-width: 720px;
+  margin: 0 0 10px;
+}
+
+#boardArea {
+  display: grid;
+  grid-template-columns: 26px auto;
+  grid-template-rows: 20px auto;
+  width: fit-content;
+}
+
+#topRuler, #leftRuler { position: relative; }
+#topRuler span, #leftRuler span {
+  position: absolute;
+  font-size: 9px;
+  color: #999;
+  line-height: 1;
+}
+#topRuler span { width: var(--cell); text-align: center; top: 6px; }
+#leftRuler span { height: var(--cell); left: 8px; padding-top: 3px; }
+
+#board {
+  position: relative;
+  background:
+    repeating-linear-gradient(to right, #d4d4d4 0 1px, transparent 1px var(--cell)),
+    repeating-linear-gradient(to bottom, #d4d4d4 0 1px, transparent 1px var(--cell)),
+    #f4f1ea;
+  border: 2px solid #8b7355;
+  border-radius: 4px;
+}
+
+.tool {
+  position: absolute;
+  z-index: 3;
+  border: 2px solid rgba(0, 0, 0, 0.45);
+  border-radius: 4px;
+  color: #fff;
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0.92;
+  overflow: hidden;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+.tool small { font-size: 10px; opacity: 0.9; }
+.tool.sel {
+  outline: 3px solid #facc15;
+  outline-offset: 1px;
+  z-index: 4;
+}
+
+.dot {
+  position: absolute;
+  z-index: 5;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: #22c55e;
+  border: 2px solid #14532d;
+  cursor: pointer;
+}
+.dot:hover { transform: scale(1.35); }
+.dot.current {
+  background: #facc15;
+  border-color: #a16207;
+  cursor: default;
+}
+.dot.active {
+  background: #ef4444;
+  border-color: #7f1d1d;
+  transform: scale(1.35);
+}
+
+.ghost {
+  position: absolute;
+  z-index: 4;
+  border: 3px dashed #dc2626;
+  border-radius: 4px;
+  background: rgba(220, 38, 38, 0.12);
+  pointer-events: none;
+}
+
+.path {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: 2px;
+}
+.path-out { background: rgba(250, 204, 21, 0.25); }
+.path-in { background: rgba(37, 99, 235, 0.18); }

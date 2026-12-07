@@ -1,0 +1,4 @@
+.pylocal/
+__pycache__/
+*.pyc
+*.db

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>洞洞板工具换挂</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h1>洞洞板工具换挂</h1>
+  <div id="layout">
+    <aside>
+      <section>
+        <h2>挂板设置</h2>
+        <div class="row">
+          <label>宽（格）<input id="bw" type="number" min="1" step="1"></label>
+          <label>高（格）<input id="bh" type="number" min="1" step="1"></label>
+        </div>
+        <div class="row">
+          <button id="applyBoard">应用尺寸</button>
+          <button id="resetDemo" class="secondary">重置示例</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>新增工具</h2>
+        <div class="row"><label>名称 <input id="tn" type="text" placeholder="如：电钻"></label></div>
+        <div class="row">
+          <label>宽（格）<input id="tw" type="number" min="1" step="1" value="2"></label>
+          <label>高（格）<input id="th" type="number" min="1" step="1" value="2"></label>
+        </div>
+        <div class="row">
+          <label>左上角孔 X <input id="tx" type="number" min="0" step="1" value="0"></label>
+          <label>Y <input id="ty" type="number" min="0" step="1" value="0"></label>
+        </div>
+        <div class="row">
+          <label>脱钩抬高（格）<input id="tl" type="number" min="0" step="1" value="1"></label>
+        </div>
+        <div class="row"><button id="addTool">挂上工具</button></div>
+      </section>
+
+      <section>
+        <h2>工具列表</h2>
+        <ul id="toolList"></ul>
+      </section>
+
+      <section>
+        <h2>操作</h2>
+        <div class="row">
+          <button id="confirmBtn" disabled>确认挂到这里</button>
+          <button id="cancelBtn" class="secondary" disabled>取消试摆</button>
+        </div>
+        <div id="msg"></div>
+      </section>
+    </aside>
+
+    <main>
+      <p class="hint">
+        用法：点击一件工具 → 图上绿点为所有可换挂孔位（黄圈为当前位）→ 点击绿点试摆（虚线框，浅色带为抬放扫掠区）→
+        「确认挂到这里」。确认时按最新挂位重查，冲突会说明原因且原挂位照旧。
+      </p>
+      <div id="boardArea">
+        <div id="corner"></div>
+        <div id="topRuler"></div>
+        <div id="leftRuler"></div>
+        <div id="board"></div>
+      </div>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
